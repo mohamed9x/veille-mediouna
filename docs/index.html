@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f5c4a"><link rel="manifest" href="manifest.json">
+<title>أخبار إقليم مديونة</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f5;color:#16201d}
+header{background:#0f5c4a;color:#fff;padding:14px 16px}h1{margin:0;font-size:1.25rem}
+main{max-width:720px;margin:auto;padding:16px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{font-size:.85rem}
+input,select{width:100%;box-sizing:border-box;padding:8px;font:inherit}
+article{background:#fff;border-radius:8px;padding:12px;margin:10px 0}
+a{color:#0f5c4a}small{color:#5b6b66;display:block;margin-top:4px}
+nav a{display:inline-block;margin:6px 0 0 8px;padding:8px 14px;background:#fff;border:1px solid #0f5c4a;border-radius:8px;text-decoration:none}
+h2{font-size:1rem;margin:12px 0 0}
+</style>
+</head>
+<body>
+<header><h1>أخبار إقليم مديونة</h1></header>
+<main>
+<div class="f">
+<label>التاريخ<input type="date" id="d"></label>
+<label>الجماعة<select id="c"><option value="">الكل</option><option>مديونة</option><option>تيط مليل</option><option>الهراويين</option><option>سيدي حجاج واد حصار</option><option>المجاطية أولاد الطالب</option><option>متابعة</option></select></label>
+<label>من الساعة<input type="time" id="a"></label>
+<label>حتى الساعة<input type="time" id="b"></label>
+</div>
+<p><input id="q" list="w" placeholder="قلب بكلمة ولا اختار اسم..."><datalist id="w"><option value="علي سالم الشكاف"><option value="سحر مداح"><option value="لمياء التيجاني"><option value="القائد إبراهيم المقرئ"><option value="القائد الصبار"><option value="عبد الله العبوبي"><option value="صلاح الدين أبو الغالي"><option value="حمزة أوريغا"><option value="أمين النقطى"><option value="مرس السكار"><option value="ديار السعادة بالهراويين"><option value="بن الضو"><option value="الباشا الباهي"><option value="محمد كمال"><option value="الإدريسي رئيس جماعة"><option value="دوار حادة"><option value="دوار الحاج موسى"><option value="مشروع الرياض"><option value="الملحقة الإدارية الرابعة"><option value="سيدي حجاج"><option value="السعادة"><option value="شمس المدينة"><option value="البساتين"><option value="المديوني"><option value="الليمونة"><option value="الرشاد"><option value="الحاج موسى"><option value="العالية"><option value="الكنيوشي"><option value="الفشتالي"><option value="عمالة مديونة"><option value="المجلس الإقليمي"><option value="جماعة مديونة"><option value="درك مديونة"><option value="صحة مديونة"></datalist></p>
+<h2>حساباتي</h2><p><small>حل الموقع ودخل لحسابك فيه. البحث كيتحل بالكلمة أو الجماعة اللي اختاريتي.</small></p><nav><a data-u="https://www.facebook.com/search/posts?q=">فيسبوك</a><a data-u="https://www.instagram.com/explore/search/keyword/?q=">انستغرام</a><a data-u="https://www.youtube.com/results?search_query=">يوتيوب</a><a data-u="https://www.google.com/search?tbm=nws&q=">جوجل</a><a href="https://web.whatsapp.com/" target="_blank" rel="noopener">واتساب</a><a href="https://web.telegram.org/" target="_blank" rel="noopener">تيليغرام</a></nav>
+<p id="n"></p><div id="l"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let items=[];
+const pad=n=>String(n).padStart(2,"0");
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function show(){
+  const out=items.filter(i=>{const t=new Date(i.date),day=t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate()),hm=pad(t.getHours())+":"+pad(t.getMinutes());
+    return(!$("d").value||day===$("d").value)&&(!$("a").value||hm>=$("a").value)&&(!$("b").value||hm<=$("b").value)&&(!$("c").value||i.communes.includes($("c").value))&&(i.title+" "+i.source+" "+(i.terms||[]).join(" ")).toLowerCase().includes($("q").value.toLowerCase())});
+  $("n").textContent=out.length?out.length+" خبر":"ما كاين حتى خبر بهاد الاختيارات";
+  $("l").replaceChildren(...out.map(i=>{const art=document.createElement("article"),a=el("a",i.title);
+    if(/^https?:/.test(i.link))a.href=i.link;a.target="_blank";a.rel="noopener";
+    art.append(a,el("small",i.source+" · "+new Date(i.date).toLocaleString("ar-MA")+" · "+i.communes.join("، ")));return art}));
+  document.querySelectorAll("nav a[data-u]").forEach(a=>{a.href=a.dataset.u+encodeURIComponent($("q").value||$("c").value||"إقليم مديونة");a.target="_blank";a.rel="noopener"});
+}
+async function load(){try{items=(await(await fetch("data.json?"+Date.now())).json()).reverse();show()}catch(e){$("n").textContent="ما قدرتش نجيب الأخبار، عاود من بعد"}}
+["d","c","a","b","q"].forEach(i=>$(i).addEventListener("input",show));load();setInterval(load,120000);
+</script>
+</body>
+</html>
