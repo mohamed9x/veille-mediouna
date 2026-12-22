@@ -54,6 +54,50 @@ WATCH = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 PREFIX = r"(?:حي|دوار|تجزئه|مشروع|اقامه|ديار) (?:ال)?"
 
 
+def load_keywords():
+    """keywords.txt: عادية = قوية، @ = منطقة (قوية + سياق)، ? = ضعيفة (خاصها اسم منطقة معاها)."""
+    strong, weak, places = [], [], []
+    path = ROOT / "keywords.txt"
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("?"):
+            weak.append(line[1:].strip())
+        elif line.startswith("@"):
+            places.append(line[1:].strip())
+            strong.append(line[1:].strip())
+        else:
+            strong.append(line)
+    return strong, weak, places
+
+
+STRONG_KW, WEAK_KW, PLACE_KW = load_keywords()
+NOISE = re.compile(r"عين مديونه|a[iï]n mediouna|راس مديونه|cap mediouna")
+
+
+def variants(k):
+    """محركات البحث ما كتلقطش 'بمديونة' ملي كنقلبو على 'مديونة': كنزيدو ب، و، ل."""
+    first, _, rest = k.partition(" ")
+    j = lambda w: (w + " " + rest).strip()
+    lam = "ل" + first[1:] if first.startswith("ال") and len(first) > 3 else "ل" + first
+    return list(dict.fromkeys([k, j("ب" + first), j("و" + first), j(lam)]))
+
+
+def or_group(vs, quote=True):
+    return "(" + " OR ".join(f'"{v}"' for v in vs) + ")"
+
+
+def kw_hits(text):
+    """كيرجع (المناطق المذكورة، الكلمات الأخرى المذكورة) من keywords.txt."""
+    t = NOISE.sub(" ", norm(text))
+    places = [k for k in PLACE_KW if norm(k) in t]
+    others = [k for k in STRONG_KW if k not in PLACE_KW and norm(k) in t]
+    if places:
+        others += [k for k in WEAK_KW if norm(k) in t]
+    return places, others
+
+
 def has(term, t):
     return re.search(r"(?<!\w)[وفبل]?" + re.escape(norm(term)) + r"(?!\w)", t)
 
@@ -115,6 +159,24 @@ def google_news(query, lang):
     return rss("https://news.google.com/rss/search?" + urllib.parse.urlencode(params), "Google News")
 
 
+def google_kw(kw, weak):
+    q = or_group(variants(kw)) + (" " + or_group(PLACE_KW[:3]) if weak else "")
+    for it in google_news(q, "ar"):
+        it.update(hint=kw, weak=weak)
+        yield it
+
+
+def bing_kw(kw, weak):
+    q = " OR ".join(f'"{v}"' for v in variants(kw)) + (" " + PLACE_KW[0] if weak else "")
+    params = {"q": q, "format": "rss", "setlang": "ar", "cc": "MA", "qft": 'interval="8"'}
+    for it in rss("https://www.bing.com/news/search?" + urllib.parse.urlencode(params), "Bing News"):
+        real = urllib.parse.parse_qs(urllib.parse.urlparse(it["link"]).query).get("url")
+        if real:
+            it["link"] = real[0]
+        it.update(hint=kw, weak=weak)
+        yield it
+
+
 def youtube(query, key):
     params = {
         "part": "snippet", "q": query, "type": "video", "order": "date", "maxResults": 25,
@@ -152,6 +214,10 @@ def jobs(cfg):
     # youtube غير مرة فالساعة (الكوطا المجانية محدودة)
     for q in cfg["queries_ar"]:
         yield f"google ar {q}", lambda q=q: google_news(q, "ar")
+    for kw in STRONG_KW + WEAK_KW:
+        weak = kw in WEAK_KW
+        yield f"google kw {kw}", lambda kw=kw, weak=weak: google_kw(kw, weak)
+        yield f"bing kw {kw}", lambda kw=kw, weak=weak: bing_kw(kw, weak)
     for q in cfg["queries_fr"]:
         yield f"google fr {q}", lambda q=q: google_news(q, "fr")
     for url in cfg["rss"]:
@@ -185,7 +251,15 @@ def main():
             for it in job():
                 text = it["title"] + " . " + it["text"]
                 watched = terms(text)
-                found = communes(text) or (["متابعة"] if watched else [])
+                places, others = kw_hits(text)
+                hint = it.get("hint")
+                if hint and not it.get("weak") and not (places or others) and not NOISE.search(norm(text)):
+                    # نتيجة من محرك بحث على كلمة قوية: كنثقو فيه حتى إلا الكلمة ما كاينش فالعنوان
+                    (places if hint in PLACE_KW else others).append(hint)
+                found = list(dict.fromkeys(communes(text) + places))
+                if not found and (others or watched):
+                    found = ["متابعة"]
+                watched = list(dict.fromkeys(watched + others))
                 age = NOW - it["date"]
                 # التكرار كيتحيد غير إلا كان نفس الرابط
                 if found and it["link"] not in seen and age <= timedelta(hours=cfg["max_age_hours"]):
@@ -198,10 +272,14 @@ def main():
             ok += 1
         except Exception as e:
             print(f"مشكل فالمصدر {label}: {type(e).__name__}")
+    old_cut = (NOW - timedelta(days=14)).isoformat()
+    items = [i for i in items if i["date"] >= old_cut]
     items.sort(key=lambda i: i["date"])
     fresh = (NOW - timedelta(hours=cfg["max_age_hours"])).isoformat()
+    sent_now = 0
     for it in items:
-        if not it["sent"] and it["date"] >= fresh:
+        if not it["sent"] and it["date"] >= fresh and sent_now < 40:
+            sent_now += 1
             try:
                 it["sent"] = notify(it)
                 time.sleep(3)
