@@ -179,6 +179,60 @@ def bing_kw(kw, weak):
         yield it
 
 
+SOCIAL_SITES = ["facebook.com", "instagram.com", "tiktok.com", "x.com", "t.me"]
+CSE_DONE = {}
+
+
+def web_item(title, link, text, source, kw):
+    """نتيجة بحث ويب: ما فيهاش تاريخ، كنعتبروها جديدة (المحرك كيفلتر على آخر 24 ساعة) والتكرار كيتحيد بالرابط."""
+    return {"title": clean(title), "text": clean(text), "link": link, "source": source,
+            "date": NOW, "hint": kw, "weak": True}  # weak=True: خاص الكلمة تبان فالعنوان ولا الوصف
+
+
+def bing_web(q, kw, source="Bing"):
+    params = {"q": q, "format": "rss", "setlang": "ar", "cc": "MA", "filters": 'ex1:"ez1"'}
+    root = ET.fromstring(get("https://www.bing.com/search?" + urllib.parse.urlencode(params)))
+    for it in root.iter("item"):
+        link = (it.findtext("link") or "").strip()
+        if link:
+            yield web_item(it.findtext("title"), link, it.findtext("description"), source, kw)
+
+
+def ddg_web(q, kw):
+    page = get("https://html.duckduckgo.com/html/?" + urllib.parse.urlencode({"q": q, "df": "d", "kl": "ma-ar"})).decode("utf-8", "ignore")
+    parts = re.split(r'(?=<a[^>]+class="result__a")', page)[1:]
+    for blk in parts:
+        m = re.search(r'class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', blk, re.S)
+        if not m:
+            continue
+        href = html.unescape(m.group(1))
+        real = urllib.parse.parse_qs(urllib.parse.urlparse(href).query).get("uddg")
+        link = real[0] if real else ("https:" + href if href.startswith("//") else href)
+        sn = re.search(r'class="result__snippet"[^>]*>(.*?)</a>', blk, re.S)
+        yield web_item(m.group(2), link, sn.group(1) if sn else "", "DuckDuckGo", kw)
+
+
+def yahoo_web(q, kw):
+    page = get("https://search.yahoo.com/search?" + urllib.parse.urlencode({"p": q, "btf": "d", "ei": "UTF-8"})).decode("utf-8", "ignore")
+    for m in re.finditer(r'<h3[^>]*class="[^"]*title[^"]*"[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', page, re.S):
+        link = html.unescape(m.group(1))
+        ru = re.search(r"/RU=([^/]+)/R[KV]=", link)
+        if ru:
+            link = urllib.parse.unquote(ru.group(1))
+        yield web_item(m.group(2), link, page[m.end():m.end() + 600], "Yahoo", kw)
+
+
+def google_cse(key, cx):
+    """Google Programmable Search (اختياري): فيسبوك/إنستغرام/تيك توك... كل 6 ساعات باش نبقاو فـ 100 طلب فاليوم."""
+    for site in SOCIAL_SITES[:4]:
+        for kw in PLACE_KW:
+            q = f"{or_group(variants(kw))} site:{site}"
+            params = {"key": key, "cx": cx, "q": q, "dateRestrict": "d2", "num": 10}
+            data = json.loads(get("https://www.googleapis.com/customsearch/v1?" + urllib.parse.urlencode(params)))
+            for r in data.get("items", []):
+                yield web_item(r.get("title", ""), r["link"], r.get("snippet", ""), site, kw)
+
+
 def youtube(query, key):
     params = {
         "part": "snippet", "q": query, "type": "video", "order": "date", "maxResults": 25,
@@ -220,6 +274,18 @@ def jobs(cfg):
         weak = kw in WEAK_KW
         yield f"google kw {kw}", lambda kw=kw, weak=weak: google_kw(kw, weak)
         yield f"bing kw {kw}", lambda kw=kw, weak=weak: bing_kw(kw, weak)
+    for kw in STRONG_KW:
+        yield f"web bing {kw}", lambda kw=kw: bing_web(or_group(variants(kw)), kw)
+    for kw in PLACE_KW + ["عمالة مديونة"]:
+        yield f"web ddg {kw}", lambda kw=kw: ddg_web(or_group(variants(kw)), kw)
+        yield f"web yahoo {kw}", lambda kw=kw: yahoo_web(" OR ".join(f'"{v}"' for v in variants(kw)), kw)
+    for kw in PLACE_KW:
+        for site in SOCIAL_SITES:
+            yield f"web {site} {kw}", lambda kw=kw, site=site: bing_web(f"{or_group(variants(kw))} site:{site}", kw, site)
+    cse_key, cse_cx = os.getenv("GOOGLE_API_KEY"), os.getenv("GOOGLE_CSE_ID")
+    if cse_key and cse_cx and NOW.hour % 6 == 0 and NOW.minute < 10 and CSE_DONE.get("h") != NOW.strftime("%Y%m%d%H"):
+        CSE_DONE["h"] = NOW.strftime("%Y%m%d%H")
+        yield "cse social", lambda: google_cse(cse_key, cse_cx)
     for q in cfg["queries_fr"]:
         yield f"google fr {q}", lambda q=q: google_news(q, "fr")
     for url in cfg["rss"]:
@@ -254,7 +320,7 @@ def run_once(part=0, parts=1):
     ok = 0
     heavy = 0
     for label, job in jobs(cfg):
-        if label.startswith(("google", "bing")):
+        if label.startswith(("google", "bing", "web")):
             heavy += 1
             if heavy % parts != part:
                 continue
