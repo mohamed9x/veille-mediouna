@@ -90,14 +90,28 @@ def or_group(vs, quote=True):
     return "(" + " OR ".join(f'"{v}"' for v in vs) + ")"
 
 
+def kw_in(k, t):
+    """الكلمة كاملة (مع بادئات ب/ل/و/ف/ك، و'لل' ديال للهراويين)، ماشي جزء من كلمة أخرى."""
+    kk = re.escape(norm(k))
+    if norm(k).startswith("ال") and len(norm(k)) > 4:
+        kk = f"(?:{kk}|لل{re.escape(norm(k)[2:])})"
+    return re.search(r"(?<!\w)[وفبلك]?" + kk + r"(?!\w)", t)
+
+
 def kw_hits(text):
     """كيرجع (المناطق المذكورة، الكلمات الأخرى المذكورة) من keywords.txt."""
     t = NOISE.sub(" ", norm(text))
-    places = [k for k in PLACE_KW if norm(k) in t]
-    others = [k for k in STRONG_KW if k not in PLACE_KW and norm(k) in t]
+    places = [k for k in PLACE_KW if kw_in(k, t)]
+    others = [k for k in STRONG_KW if k not in PLACE_KW and kw_in(k, t)]
     if places:
-        others += [k for k in WEAK_KW if norm(k) in t]
+        others += [k for k in WEAK_KW if kw_in(k, t)]
     return places, others
+
+
+def relevant_title(title):
+    """واش العنوان وحدو كيدل على إقليم مديونة؟ (كيستعمل حتى لتنظيف الأخبار القديمة)."""
+    places, others = kw_hits(title)
+    return bool(places or others or communes(title) or terms(title))
 
 
 def has(term, t):
@@ -316,6 +330,7 @@ def run_once(part=0, parts=1):
     NOW = datetime.now(timezone.utc)
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     items = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else []
+    items = [i for i in items if relevant_title(i["title"])]
     seen = {i["link"] for i in items}
     ok = 0
     heavy = 0
@@ -329,14 +344,12 @@ def run_once(part=0, parts=1):
                 text = it["title"] + " . " + it["text"]
                 watched = terms(text)
                 places, others = kw_hits(text)
-                hint = it.get("hint")
-                if hint and not it.get("weak") and not (places or others) and not NOISE.search(norm(text)):
-                    # نتيجة من محرك بحث على كلمة قوية: كنثقو فيه حتى إلا الكلمة ما كاينش فالعنوان
-                    (places if hint in PLACE_KW else others).append(hint)
                 found = list(dict.fromkeys(communes(text) + places))
                 if not found and (others or watched):
                     found = ["متابعة"]
                 watched = list(dict.fromkeys(watched + others))
+                if ALWAYS_OUT.search(norm(text)) and not relevant_title(it["title"]):
+                    continue
                 age = NOW - it["date"]
                 # التكرار كيتحيد غير إلا كان نفس الرابط
                 if found and it["link"] not in seen and age <= timedelta(hours=cfg["max_age_hours"]):
