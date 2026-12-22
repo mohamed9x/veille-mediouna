@@ -21,7 +21,7 @@ h2{font-size:1rem;margin:12px 0 0}
 <main>
 <div class="f">
 <label>التاريخ<input type="date" id="d"></label>
-<label>الجماعة<select id="c"><option value="">الكل</option><option>مديونة</option><option>تيط مليل</option><option>الهراويين</option><option>سيدي حجاج واد حصار</option><option>المجاطية أولاد الطالب</option><option>متابعة</option></select></label>
+<label>الجماعة<select id="c"><option value="">الكل</option><option>مديونة</option><option>تيط مليل</option><option>الهراويين</option><option>سيدي حجاج واد حصار</option><option>المجاطية أولاد الطالب</option><option value="__other">أسماء ومسؤولين وأماكن أخرى</option></select></label>
 <label>من الساعة<input type="time" id="a"></label>
 <label>حتى الساعة<input type="time" id="b"></label>
 </div>
@@ -31,11 +31,12 @@ h2{font-size:1rem;margin:12px 0 0}
 </main>
 <script>
 const $=id=>document.getElementById(id);let items=[];
+const FIVE=["مديونة","تيط مليل","الهراويين","سيدي حجاج واد حصار","المجاطية أولاد الطالب"];
 const pad=n=>String(n).padStart(2,"0");
 function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
 function show(){
   const out=items.filter(i=>{const t=new Date(i.date),day=t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate()),hm=pad(t.getHours())+":"+pad(t.getMinutes());
-    return(!$("d").value||day===$("d").value)&&(!$("a").value||hm>=$("a").value)&&(!$("b").value||hm<=$("b").value)&&(!$("c").value||i.communes.includes($("c").value))&&(i.title+" "+i.source+" "+(i.terms||[]).join(" ")).toLowerCase().includes($("q").value.toLowerCase())});
+    return(!$("d").value||day===$("d").value)&&(!$("a").value||hm>=$("a").value)&&(!$("b").value||hm<=$("b").value)&&(!$("c").value||($("c").value==="__other"?!FIVE.some(c=>i.communes.includes(c)):i.communes.includes($("c").value)))&&(i.title+" "+i.source+" "+(i.terms||[]).join(" ")+" "+i.communes.join(" ")).toLowerCase().includes($("q").value.toLowerCase())});
   $("n").textContent=out.length?out.length+" خبر":"ما كاين حتى خبر بهاد الاختيارات";
   $("l").replaceChildren(...out.map(i=>{const art=document.createElement("article"),a=el("a",i.title);
     if(/^https?:/.test(i.link))a.href=i.link;a.target="_blank";a.rel="noopener";

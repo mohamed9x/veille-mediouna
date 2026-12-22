@@ -331,6 +331,9 @@ def run_once(part=0, parts=1):
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     items = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else []
     items = [i for i in items if relevant_title(i["title"])]
+    for i in items:  # أخبار قديمة كانت موسومة بـ "متابعة": كنبدلوها باسم الكلمة
+        if i["communes"] == ["متابعة"] and i.get("terms"):
+            i["communes"] = i["terms"][:2]
     seen = {i["link"] for i in items}
     ok = 0
     heavy = 0
@@ -345,9 +348,9 @@ def run_once(part=0, parts=1):
                 watched = terms(text)
                 places, others = kw_hits(text)
                 found = list(dict.fromkeys(communes(text) + places))
-                if not found and (others or watched):
-                    found = ["متابعة"]
                 watched = list(dict.fromkeys(watched + others))
+                if not found and watched:
+                    found = watched[:2]  # اسم الشخص/المكان اللي تلقى (عوض "متابعة")
                 if ALWAYS_OUT.search(norm(text)) and not relevant_title(it["title"]):
                     continue
                 age = NOW - it["date"]
