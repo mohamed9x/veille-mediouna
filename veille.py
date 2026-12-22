@@ -4,6 +4,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import time
 import unicodedata
 import urllib.parse
@@ -50,6 +51,7 @@ ALWAYS_OUT = re.compile(r"عين مديونه|a[iï]n mediouna|تساقطات|ا
 ABROAD = re.compile(r"(?<!\w)[وبل]?(?:مصر|المصري|المصريه|القاهره)(?!\w)|egypte|le caire|تونس|tunisie")
 
 
+YT_DONE = {}
 WATCH = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 PREFIX = r"(?:حي|دوار|تجزئه|مشروع|اقامه|ديار) (?:ال)?"
 
@@ -225,7 +227,8 @@ def jobs(cfg):
     for ch in cfg["telegram_channels"]:
         yield ch, lambda ch=ch: telegram_channel(ch)
     key = os.getenv("YOUTUBE_API_KEY")
-    if key and NOW.minute < 10:
+    if key and NOW.minute < 10 and YT_DONE.get("h") != NOW.strftime("%Y%m%d%H"):
+        YT_DONE["h"] = NOW.strftime("%Y%m%d%H")
         query = "|".join(f'"{q}"' for q in cfg["youtube_queries"])
         yield "youtube", lambda: youtube(query, key)
 
@@ -241,12 +244,20 @@ def notify(item):
     return True
 
 
-def main():
+def run_once(part=0, parts=1):
+    """دورة وحدة: المصادر الثقيلة (Google/Bing) كتتوزع على parts دورات."""
+    global NOW
+    NOW = datetime.now(timezone.utc)
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     items = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else []
     seen = {i["link"] for i in items}
     ok = 0
+    heavy = 0
     for label, job in jobs(cfg):
+        if label.startswith(("google", "bing")):
+            heavy += 1
+            if heavy % parts != part:
+                continue
         try:
             for it in job():
                 text = it["title"] + " . " + it["text"]
@@ -290,6 +301,49 @@ def main():
     print(f"مصادر خدامة: {ok} | مجموع الأخبار: {len(items)}")
     if not ok:
         raise SystemExit("حتى مصدر ما خدم")
+    return ok
+
+
+def publish():
+    """كيدير commit و push لـ docs/data.json (غير فـ GitHub Actions، وغير إلا تبدل)."""
+    if not os.getenv("GITHUB_ACTIONS"):
+        return
+    run = lambda *a: subprocess.run(a, cwd=ROOT).returncode
+    run("git", "config", "user.name", "veille")
+    run("git", "config", "user.email", "veille@users.noreply.github.com")
+    run("git", "add", "docs/data.json")
+    if run("git", "diff", "--cached", "--quiet"):
+        run("git", "commit", "-q", "-m", "news")
+        for _ in range(3):
+            if run("git", "pull", "--rebase", "--autostash", "-q") == 0 and run("git", "push", "-q") == 0:
+                break
+
+
+def main():
+    loop = float(os.getenv("LOOP_MINUTES", "0"))      # 0 = دورة وحدة
+    every = int(os.getenv("EVERY_SECONDS", "120"))     # الفاصل بين الدورات
+    parts = max(1, int(os.getenv("PARTS", "5")))       # كاملين كيتغطاو فكل every*parts ثانية
+    push_every = int(os.getenv("PUSH_EVERY_SECONDS", "400"))  # Pages ما كيقبلش بزاف ديال البناءات فالساعة
+    if not loop:
+        run_once(0, 1)
+        return
+    end, n, last_push = time.time() + loop * 60, 0, time.time()
+    while True:
+        t0 = time.time()
+        try:
+            run_once(n % parts, parts)
+        except SystemExit as e:
+            print(e)
+        except Exception as e:
+            print(f"دورة فاشلة: {type(e).__name__}: {e}")
+        n += 1
+        if time.time() - last_push >= push_every:
+            publish()
+            last_push = time.time()
+        if time.time() + every > end:
+            break
+        time.sleep(max(5, every - (time.time() - t0)))
+    publish()
 
 
 if __name__ == "__main__":
