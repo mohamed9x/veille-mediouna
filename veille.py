@@ -237,14 +237,16 @@ def yahoo_web(q, kw):
 
 
 def google_cse(key, cx):
-    """Google Programmable Search (اختياري): فيسبوك/إنستغرام/تيك توك... كل 6 ساعات باش نبقاو فـ 100 طلب فاليوم."""
-    for site in SOCIAL_SITES[:4]:
+    """Google Programmable Search (100 طلب مجانا فاليوم): بحث عام فالويب + فيسبوك/إنستغرام/تيك توك/X.
+    كيتشغل 3 مرات فاليوم: 5 مناطق × 5 أنواع = 25 طلب فكل مرة (75 فاليوم)."""
+    for site in [None] + SOCIAL_SITES[:4]:
         for kw in PLACE_KW:
-            q = f"{or_group(variants(kw))} site:{site}"
+            q = or_group(variants(kw)) + (f" site:{site}" if site else "")
             params = {"key": key, "cx": cx, "q": q, "dateRestrict": "d2", "num": 10}
             data = json.loads(get("https://www.googleapis.com/customsearch/v1?" + urllib.parse.urlencode(params)))
             for r in data.get("items", []):
-                yield web_item(r.get("title", ""), r["link"], r.get("snippet", ""), site, kw)
+                yield web_item(r.get("title", ""), r["link"], r.get("snippet", ""),
+                               site or urllib.parse.urlparse(r["link"]).netloc, kw)
 
 
 def youtube(query, key):
@@ -297,7 +299,7 @@ def jobs(cfg):
         for site in SOCIAL_SITES:
             yield f"web {site} {kw}", lambda kw=kw, site=site: bing_web(f"{or_group(variants(kw))} site:{site}", kw, site, "ez2")
     cse_key, cse_cx = os.getenv("GOOGLE_API_KEY"), os.getenv("GOOGLE_CSE_ID")
-    if cse_key and cse_cx and NOW.hour % 6 == 0 and NOW.minute < 10 and CSE_DONE.get("h") != NOW.strftime("%Y%m%d%H"):
+    if cse_key and cse_cx and NOW.hour % 8 == 0 and NOW.minute < 10 and CSE_DONE.get("h") != NOW.strftime("%Y%m%d%H"):
         CSE_DONE["h"] = NOW.strftime("%Y%m%d%H")
         yield "cse social", lambda: google_cse(cse_key, cse_cx)
     for q in cfg["queries_fr"]:
