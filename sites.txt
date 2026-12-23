@@ -6,3 +6,21 @@ choufachtari.ma
 hibazoom.com
 howiyapress.com
 inews.ma
+# مواقع كتغطي الإقليم (لقيتها فنتائج البحث) + مواقع وطنية معروفة (دومين غالط ما كيضر والو)
+snrtnews.com
+akhbarona.com
+alyaoum24.com
+hibapress.com
+barlamane.com
+goud.ma
+le360.ma
+febrayer.com
+alaoual.com
+anfaspress.com
+mapexpress.ma
+medias24.com
+telquel.ma
+yabiladi.com
+bladi.net
+lakome2.com
+2m.ma
