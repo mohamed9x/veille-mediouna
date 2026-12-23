@@ -45,7 +45,9 @@
   "https://www.akhbarona.com/feed",
   "https://assabah.ma/feed",
   "https://www.almassae.press/feed",
-  "https://www.nichane.ma/feed"
+  "https://www.nichane.ma/feed",
+  "https://www.choufachtari.ma/feed",
+  "https://choufalachwakaatv.ma/feed"
  ],
  "telegram_channels": [],
  "watch_names": [
@@ -128,7 +130,10 @@
    ]
   },
   {
-   "name": "شوف اش طاري"
+   "name": "شوف اش طاري",
+   "domains": [
+    "choufachtari.ma"
+   ]
   },
   {
    "name": "شوف تيفي",
@@ -137,7 +142,10 @@
    ]
   },
   {
-   "name": "شوف علاش واقع"
+   "name": "شوف علاش واقع",
+   "domains": [
+    "choufalachwakaatv.ma"
+   ]
   }
  ]
 }

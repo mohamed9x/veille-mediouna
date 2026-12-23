@@ -199,6 +199,22 @@ def outlet_q(o, dom=None):
     return f"{places} site:{dom}" if dom else f'"{o["name"]}" {places}'
 
 
+def load_sites():
+    """sites.txt: دومين فكل سطر (كيقبل الرابط كامل)."""
+    out = []
+    path = ROOT / "sites.txt"
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.split("#")[0].strip()
+            if not line:
+                continue
+            host = urllib.parse.urlparse(line if "//" in line else "//" + line).netloc.lower()
+            host = host.removeprefix("www.")
+            if host and host not in out:
+                out.append(host)
+    return out
+
+
 def google_outlet(q):
     yield from google_news(q, "ar")
 
@@ -310,6 +326,12 @@ def jobs(cfg):
             q = outlet_q(o, dom)
             yield f"google outlet {o['name']} {dom or ''}", lambda q=q: google_outlet(q)
             yield f"bing outlet {o['name']} {dom or ''}", lambda q=q: bing_outlet(q)
+    sites = load_sites()
+    places = or_group([v for k in PLACE_KW for v in variants(k)])
+    for i in range(0, len(sites), 8):  # 8 مواقع فكل طلب
+        q = places + " (" + " OR ".join(f"site:{d}" for d in sites[i:i + 8]) + ")"
+        yield f"google outlet sites{i // 8}", lambda q=q: google_outlet(q)
+        yield f"bing outlet sites{i // 8}", lambda q=q: bing_outlet(q)
     for kw in STRONG_KW + WEAK_KW:
         weak = kw in WEAK_KW
         yield f"google kw {kw}", lambda kw=kw, weak=weak: google_kw(kw, weak)
