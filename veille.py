@@ -171,7 +171,7 @@ def rss(url, default_source):
 
 
 def google_news(query, lang):
-    params = {"q": f"{query} when:2d", "hl": lang, "gl": "MA", "ceid": f"MA:{lang}"}
+    params = {"q": f"{query} when:1d", "hl": lang, "gl": "MA", "ceid": f"MA:{lang}"}
     return rss("https://news.google.com/rss/search?" + urllib.parse.urlencode(params), "Google News")
 
 
@@ -343,7 +343,7 @@ def jobs(cfg):
         yield f"web yahoo {kw}", lambda kw=kw: yahoo_web(" OR ".join(f'"{v}"' for v in variants(kw)), kw)
     for kw in PLACE_KW:
         for site in SOCIAL_SITES:
-            yield f"web {site} {kw}", lambda kw=kw, site=site: bing_web(f"{or_group(variants(kw))} site:{site}", kw, site, "ez2")
+            yield f"web {site} {kw}", lambda kw=kw, site=site: bing_web(f"{or_group(variants(kw))} site:{site}", kw, site)
     cse_key, cse_cx = os.getenv("GOOGLE_API_KEY"), os.getenv("GOOGLE_CSE_ID")
     if cse_key and cse_cx and NOW.hour % 8 == 0 and NOW.minute < 10 and CSE_DONE.get("h") != NOW.strftime("%Y%m%d%H"):
         CSE_DONE["h"] = NOW.strftime("%Y%m%d%H")
@@ -370,6 +370,22 @@ def notify(item):
     data = urllib.parse.urlencode({"chat_id": chat, "text": msg}).encode()
     urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=30)
     return True
+
+
+GENERIC_SRC = {"Bing News", "Bing", "Google News", "DuckDuckGo", "Yahoo"}
+
+
+def split_title(title, source):
+    """(العنوان بلا اسم الجريدة، الجريدة): 'خبر - هسبريس' ⇒ ('خبر', 'هسبريس')."""
+    m = re.match(r"^(.*?)\s+[-–|]\s+([^-–|]{2,40})$", title or "")
+    t, outlet = (m.group(1), m.group(2).strip()) if m else (title or "", "" if source in GENERIC_SRC else source)
+    return re.sub(r"\s+", " ", norm(re.sub(r"[^\w\s]", " ", t))).strip()[:160], outlet.lower()
+
+
+def is_dup(idx, title, source):
+    """نفس العنوان من نفس الجريدة (ولا جريدة مجهولة) = مكرر؛ جريدة أخرى معروفة = مصدر مختلف، مسموح."""
+    tk, o = split_title(title, source)
+    return any(o == x or not o or not x for x in idx.get(tk, ()))
 
 
 STATS = {"since": datetime.now(timezone.utc).isoformat(timespec="seconds"), "groups": {}}
@@ -400,11 +416,14 @@ def run_once(part=0, parts=1):
     NOW = datetime.now(timezone.utc)
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     items = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else []
-    items = [i for i in items if relevant_title(i["title"])]
     for i in items:  # أخبار قديمة كانت موسومة بـ "متابعة": كنبدلوها باسم الكلمة
         if i["communes"] == ["متابعة"] and i.get("terms"):
             i["communes"] = i["terms"][:2]
     seen = {i["link"] for i in items}
+    idx = {}
+    for i in items:
+        tk, o = split_title(i["title"], i["source"])
+        idx.setdefault(tk, set()).add(o)
     ok = 0
     heavy = 0
     for label, job in jobs(cfg):
@@ -428,8 +447,11 @@ def run_once(part=0, parts=1):
                     continue
                 age = NOW - it["date"]
                 # التكرار كيتحيد غير إلا كان نفس الرابط
-                if found and it["link"] not in seen and age <= timedelta(hours=cfg["max_age_hours"]):
+                if (found and it["link"] not in seen and age <= timedelta(hours=cfg["max_age_hours"])
+                        and not is_dup(idx, it["title"], it["source"])):
                     seen.add(it["link"])
+                    tk, o = split_title(it["title"], it["source"])
+                    idx.setdefault(tk, set()).add(o)
                     st["kept"] += 1
                     items.append({
                         "title": it["title"], "link": it["link"], "source": it["source"],
@@ -444,7 +466,10 @@ def run_once(part=0, parts=1):
     old_cut = (NOW - timedelta(days=14)).isoformat()
     items = [i for i in items if i["date"] >= old_cut]
     items.sort(key=lambda i: i["date"])
-    fresh = (NOW - timedelta(hours=cfg["max_age_hours"])).isoformat()
+    fresh = (NOW - timedelta(hours=cfg.get("notify_max_age_hours", 12))).isoformat()
+    for it in items:
+        if not it["sent"] and it["date"] < fresh:
+            it["sent"] = True  # قديم: ما كنبعتوش
     sent_now = 0
     for it in items:
         if not it["sent"] and it["date"] >= fresh and sent_now < 40:
