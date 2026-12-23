@@ -203,8 +203,8 @@ def web_item(title, link, text, source, kw):
             "date": NOW, "hint": kw, "weak": True}  # weak=True: خاص الكلمة تبان فالعنوان ولا الوصف
 
 
-def bing_web(q, kw, source="Bing"):
-    params = {"q": q, "format": "rss", "setlang": "ar", "cc": "MA", "filters": 'ex1:"ez1"'}
+def bing_web(q, kw, source="Bing", ez="ez1"):
+    params = {"q": q, "format": "rss", "setlang": "ar", "cc": "MA", "filters": f'ex1:"{ez}"'}
     root = ET.fromstring(get("https://www.bing.com/search?" + urllib.parse.urlencode(params)))
     for it in root.iter("item"):
         link = (it.findtext("link") or "").strip()
@@ -295,7 +295,7 @@ def jobs(cfg):
         yield f"web yahoo {kw}", lambda kw=kw: yahoo_web(" OR ".join(f'"{v}"' for v in variants(kw)), kw)
     for kw in PLACE_KW:
         for site in SOCIAL_SITES:
-            yield f"web {site} {kw}", lambda kw=kw, site=site: bing_web(f"{or_group(variants(kw))} site:{site}", kw, site)
+            yield f"web {site} {kw}", lambda kw=kw, site=site: bing_web(f"{or_group(variants(kw))} site:{site}", kw, site, "ez2")
     cse_key, cse_cx = os.getenv("GOOGLE_API_KEY"), os.getenv("GOOGLE_CSE_ID")
     if cse_key and cse_cx and NOW.hour % 6 == 0 and NOW.minute < 10 and CSE_DONE.get("h") != NOW.strftime("%Y%m%d%H"):
         CSE_DONE["h"] = NOW.strftime("%Y%m%d%H")
@@ -324,6 +324,26 @@ def notify(item):
     return True
 
 
+STATS = {"since": datetime.now(timezone.utc).isoformat(timespec="seconds"), "groups": {}}
+
+
+def group_of(label):
+    w = label.split()
+    if label.startswith("web "):
+        return "web " + w[1]
+    if label.startswith(("google kw", "bing kw")):
+        return w[0] + "_news"
+    if label.startswith("google"):
+        return "google_fr"
+    if label.startswith("http"):
+        return "rss"
+    return w[0] if w[0] in ("cse", "youtube") else "telegram"
+
+
+def stat(label):
+    return STATS["groups"].setdefault(group_of(label), {"jobs": 0, "raw": 0, "kept": 0, "errors": 0, "last_error": ""})
+
+
 def run_once(part=0, parts=1):
     """دورة وحدة: المصادر الثقيلة (Google/Bing) كتتوزع على parts دورات."""
     global NOW
@@ -342,8 +362,11 @@ def run_once(part=0, parts=1):
             heavy += 1
             if heavy % parts != part:
                 continue
+        st = stat(label)
+        st["jobs"] += 1
         try:
             for it in job():
+                st["raw"] += 1
                 text = it["title"] + " . " + it["text"]
                 watched = terms(text)
                 places, others = kw_hits(text)
@@ -357,6 +380,7 @@ def run_once(part=0, parts=1):
                 # التكرار كيتحيد غير إلا كان نفس الرابط
                 if found and it["link"] not in seen and age <= timedelta(hours=cfg["max_age_hours"]):
                     seen.add(it["link"])
+                    st["kept"] += 1
                     items.append({
                         "title": it["title"], "link": it["link"], "source": it["source"],
                         "date": it["date"].astimezone(timezone.utc).isoformat(),
@@ -364,6 +388,8 @@ def run_once(part=0, parts=1):
                     })
             ok += 1
         except Exception as e:
+            st["errors"] += 1
+            st["last_error"] = f"{type(e).__name__}: {str(e)[:100]}"
             print(f"مشكل فالمصدر {label}: {type(e).__name__}")
     old_cut = (NOW - timedelta(days=14)).isoformat()
     items = [i for i in items if i["date"] >= old_cut]
@@ -380,6 +406,8 @@ def run_once(part=0, parts=1):
                 print(f"الإشعار ما تصيفطش: {type(e).__name__}")
     DATA.parent.mkdir(exist_ok=True)
     DATA.write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+    STATS["updated"] = NOW.isoformat(timespec="seconds")
+    (DATA.parent / "status.json").write_text(json.dumps(STATS, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"مصادر خدامة: {ok} | مجموع الأخبار: {len(items)}")
     if not ok:
         raise SystemExit("حتى مصدر ما خدم")
@@ -393,7 +421,7 @@ def publish():
     run = lambda *a: subprocess.run(a, cwd=ROOT).returncode
     run("git", "config", "user.name", "veille")
     run("git", "config", "user.email", "veille@users.noreply.github.com")
-    run("git", "add", "docs/data.json")
+    run("git", "add", "docs/data.json", "docs/status.json")
     if run("git", "diff", "--cached", "--quiet"):
         run("git", "commit", "-q", "-m", "news")
         for _ in range(3):

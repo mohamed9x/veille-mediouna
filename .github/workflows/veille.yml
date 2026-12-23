@@ -29,5 +29,5 @@ jobs:
         run: |
           git config user.name veille
           git config user.email veille@users.noreply.github.com
-          git add docs/data.json
+          git add docs/data.json docs/status.json
           git diff --cached --quiet || (git commit -m "news" && git pull --rebase --autostash -q && git push)
