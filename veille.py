@@ -193,6 +193,25 @@ def bing_kw(kw, weak):
         yield it
 
 
+def outlet_q(o, dom=None):
+    """جريدة/صفحة معينة: كل أسماء المناطق (بجميع الصيغ) + حصر فالدومين، ولا باسم الجريدة إلا ما عرفناش الدومين."""
+    places = or_group([v for k in PLACE_KW for v in variants(k)])
+    return f"{places} site:{dom}" if dom else f'"{o["name"]}" {places}'
+
+
+def google_outlet(q):
+    yield from google_news(q, "ar")
+
+
+def bing_outlet(q):
+    params = {"q": q, "format": "rss", "setlang": "ar", "cc": "MA", "qft": 'interval="8"'}
+    for it in rss("https://www.bing.com/news/search?" + urllib.parse.urlencode(params), "Bing News"):
+        real = urllib.parse.parse_qs(urllib.parse.urlparse(it["link"]).query).get("url")
+        if real:
+            it["link"] = real[0]
+        yield it
+
+
 SOCIAL_SITES = ["facebook.com", "instagram.com", "tiktok.com", "x.com", "t.me"]
 CSE_DONE = {}
 
@@ -286,6 +305,11 @@ def jobs(cfg):
     # youtube غير مرة فالساعة (الكوطا المجانية محدودة)
     for q in cfg["queries_ar"]:
         yield f"google ar {q}", lambda q=q: google_news(q, "ar")
+    for o in cfg.get("outlets", []):
+        for dom in o.get("domains") or [None]:
+            q = outlet_q(o, dom)
+            yield f"google outlet {o['name']} {dom or ''}", lambda q=q: google_outlet(q)
+            yield f"bing outlet {o['name']} {dom or ''}", lambda q=q: bing_outlet(q)
     for kw in STRONG_KW + WEAK_KW:
         weak = kw in WEAK_KW
         yield f"google kw {kw}", lambda kw=kw, weak=weak: google_kw(kw, weak)
@@ -333,6 +357,8 @@ def group_of(label):
     w = label.split()
     if label.startswith("web "):
         return "web " + w[1]
+    if " outlet " in label:
+        return "outlets"
     if label.startswith(("google kw", "bing kw")):
         return w[0] + "_news"
     if label.startswith("google"):

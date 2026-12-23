@@ -42,7 +42,10 @@
   "https://www.hibapress.com/feed",
   "https://www.barlamane.com/feed",
   "https://www.goud.ma/feed",
-  "https://www.akhbarona.com/feed"
+  "https://www.akhbarona.com/feed",
+  "https://assabah.ma/feed",
+  "https://www.almassae.press/feed",
+  "https://www.nichane.ma/feed"
  ],
  "telegram_channels": [],
  "watch_names": [
@@ -80,5 +83,61 @@
   "العالية",
   "الكنيوشي",
   "الفشتالي"
+ ],
+ "outlets": [
+  {
+   "name": "الصباح",
+   "domains": [
+    "assabah.ma"
+   ]
+  },
+  {
+   "name": "المساء",
+   "domains": [
+    "almassae.press"
+   ]
+  },
+  {
+   "name": "هسبريس",
+   "domains": [
+    "hespress.com"
+   ]
+  },
+  {
+   "name": "العمق المغربي",
+   "domains": [
+    "al3omk.com"
+   ]
+  },
+  {
+   "name": "H-News",
+   "domains": [
+    "hnews.ma"
+   ]
+  },
+  {
+   "name": "نيشان",
+   "domains": [
+    "nichane.ma"
+   ]
+  },
+  {
+   "name": "هلا بريس",
+   "domains": [
+    "halapress.com"
+   ]
+  },
+  {
+   "name": "شوف اش طاري"
+  },
+  {
+   "name": "شوف تيفي",
+   "domains": [
+    "chouftv.ma"
+   ]
+  },
+  {
+   "name": "شوف علاش واقع"
+  }
  ]
 }
