@@ -138,6 +138,18 @@ def yahoo_web(q, btf):
                "source": "Yahoo", "date": None, "engine": "Yahoo"}
 
 
+def youtube_search(q, start, end, key):
+    params = {"part": "snippet", "q": q, "type": "video", "order": "date", "maxResults": 50, "key": key,
+              "publishedAfter": start.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "publishedBefore": end.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    data = json.loads(get("https://www.googleapis.com/youtube/v3/search?" + urllib.parse.urlencode(params)))
+    for v in data.get("items", []):
+        sn = v["snippet"]
+        yield {"title": html.unescape(sn["title"]), "text": html.unescape(sn.get("description", "")),
+               "link": "https://youtu.be/" + v["id"]["videoId"], "source": "YouTube: " + sn["channelTitle"],
+               "date": datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00")), "engine": "YouTube"}
+
+
 # ---------------------------------------------------------------- البحث
 JOBS = {}
 
@@ -174,6 +186,16 @@ def build_tasks(p, start, end):
         else:
             for k in kws:
                 tasks.append((f"Bing News · {k}", lambda q=qs[k].replace('"(', '(').replace(')"', ')'), i=iv: bing_news(q, i)))
+    if src.get("youtube"):
+        key = load_settings().get("youtube_key")
+        if not key:
+            notes.append("يوتيوب: حط مفتاح YouTube API فالإعدادات.")
+        else:
+            if len(kws) > 40:
+                notes.append("يوتيوب: كل بحث كيخسر 100 وحدة من 10000 فاليوم، قلل الكلمات.")
+            for k in kws:
+                q = "|".join(f'"{v}"' for v in (variants(k) if use_var else [k]))
+                tasks.append((f"YouTube · {k}", lambda q=q: youtube_search(q, start, end, key)))
     web_wanted = src.get("web") or src.get("social")
     if web_wanted:
         if age > 31:
@@ -289,7 +311,7 @@ button.s{background:#e3ebe8;color:#0f5c4a}button:disabled{opacity:.5}
 .chk label{display:inline-block;margin:4px 0 4px 14px}.chk input{width:auto}
 table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:8px;border-bottom:1px solid #e5ebe8;text-align:right;vertical-align:top;font-size:.9rem}
 th{background:#eef3f1;cursor:pointer;position:sticky;top:0}
-a{color:#0f5c4a}.bar{height:8px;background:#dde6e2;border-radius:4px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#0f5c4a;width:0}
+a{color:#0f5c4a}a.btn{display:inline-block;margin:3px 0 3px 6px;padding:5px 12px;background:#e3ebe8;border-radius:6px;text-decoration:none}.bar{height:8px;background:#dde6e2;border-radius:4px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#0f5c4a;width:0}
 .log{font-size:.8rem;color:#8a4b00}.mut{color:#5b6b66;font-size:.85rem}
 </style></head><body>
 <header><h1>🔎 برنامج البحث فأخبار مديونة</h1></header><main>
@@ -304,7 +326,10 @@ a{color:#0f5c4a}.bar{height:8px;background:#dde6e2;border-radius:4px;overflow:hi
 <label><input type="checkbox" id="s_google" checked> Google News</label>
 <label><input type="checkbox" id="s_bing" checked> Bing News</label>
 <label><input type="checkbox" id="s_web"> بحث الويب (Bing/DuckDuckGo/Yahoo)</label>
-<label><input type="checkbox" id="s_social"> فيسبوك/إنستغرام/تيك توك/X/تيليغرام</label></div>
+<label><input type="checkbox" id="s_social"> فيسبوك/إنستغرام/تيك توك/X/تيليغرام</label>
+<label><input type="checkbox" id="s_yt"> يوتيوب (خاص مفتاح API)</label></div>
+<div class="chk"><b>افتح البحث فحساباتك:</b> <span id="open"></span>
+<span class="mut">(كتحل فالمتصفح ديالك وانت داخل لحساباتك، بالكلمة الأولى والتاريخ)</span></div>
 <div class="chk"><label><input type="checkbox" id="var" checked> كل الصيغ (مديونة، بمديونة، لمديونة، ومديونة)</label>
 <label><input type="checkbox" id="strict" checked> صارم: الكلمة خاصها تبان فالعنوان ولا الوصف</label></div>
 <p><button id="go">قلب</button> <button class="s" id="stop" disabled>وقف</button>
@@ -314,8 +339,8 @@ a{color:#0f5c4a}.bar{height:8px;background:#dde6e2;border-radius:4px;overflow:hi
 <label>فلتر فالنتائج<input id="flt" placeholder="كلمة فالعنوان ولا المصدر"></label>
 <div><br><button class="s" id="csv">تصدير Excel (CSV)</button> <button class="s" id="cp">نسخ الروابط</button></div></div>
 <p class="mut" id="cnt">ما كاين حتى نتيجة بعد</p>
-<details><summary>إعدادات تيليغرام (اختياري)</summary><div class="g">
-<label>Token<input id="tk" type="password" autocomplete="off"></label><label>Chat ID<input id="ci"></label>
+<details><summary>إعدادات تيليغرام ويوتيوب (اختياري)</summary><div class="g">
+<label>Token<input id="tk" type="password" autocomplete="off"></label><label>Chat ID<input id="ci"></label><label>مفتاح YouTube API<input id="yk" type="password" autocomplete="off"></label>
 <div><br><button class="s" id="sv">حفظ</button> <button class="s" id="tg">صيفط النتائج لتيليغرام</button></div></div>
 <p class="mut">كيتحفظو فملف settings.json فهاد المجلد وحدو، ما كيخرجو منو.</p></details></div>
 <table><thead><tr><th data-k="ts">التاريخ</th><th data-k="title">العنوان</th><th data-k="source">المصدر</th><th data-k="kw">الكلمة</th></tr></thead><tbody id="rows"></tbody></table>
@@ -337,7 +362,7 @@ $("prov").onclick=async()=>{try{$("kw").value=(await api("/api/keywords")).keywo
 $("go").onclick=async()=>{rows=[];since=0;render();$("log").textContent="";$("msg").textContent="";
   const kws=$("kw").value.split(/[\n,،]+/).map(s=>s.trim()).filter(Boolean);
   try{const j=await api("/api/start",{keywords:kws,from_date:$("fd").value,from_time:$("ft").value,to_date:$("td").value,to_time:$("tt").value,
-    variants:$("var").checked,strict:$("strict").checked,sources:{google:$("s_google").checked,bing_news:$("s_bing").checked,web:$("s_web").checked,social:$("s_social").checked}});
+    variants:$("var").checked,strict:$("strict").checked,sources:{google:$("s_google").checked,bing_news:$("s_bing").checked,web:$("s_web").checked,social:$("s_social").checked,youtube:$("s_yt").checked}});
     jid=j.id;$("go").disabled=true;$("stop").disabled=false;timer=setInterval(poll,1200);poll()}catch(e){$("msg").textContent="⚠️ "+e.message}};
 $("stop").onclick=()=>api("/api/cancel",{id:jid});
 async function poll(){try{const j=await api("/api/status?id="+jid+"&since="+since);since=j.next;rows.push(...j.results);
@@ -348,9 +373,16 @@ $("csv").onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
   const t="\ufeff"+["التاريخ,العنوان,المصدر,الكلمة,الرابط"].concat(rows.map(r=>[r.date,r.title,r.source,r.kw,r.link].map(q).join(","))).join("\r\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv;charset=utf-8"}));a.download="resultats.csv";a.click()};
 $("cp").onclick=async()=>{await navigator.clipboard.writeText(rows.map(r=>r.link).join("\n"));$("msg").textContent="تنسخات "+rows.length+" رابط"};
-$("sv").onclick=async()=>{try{await api("/api/settings",{token:$("tk").value,chat_id:$("ci").value});$("msg").textContent="تحفظات ✅"}catch(e){alert(e.message)}};
+$("sv").onclick=async()=>{try{await api("/api/settings",{token:$("tk").value,chat_id:$("ci").value,youtube_key:$("yk").value});$("msg").textContent="تحفظات ✅"}catch(e){alert(e.message)}};
 $("tg").onclick=async()=>{try{const j=await api("/api/telegram",{id:jid});$("msg").textContent="تبعتات "+j.sent+" نتيجة لتيليغرام ✅"}catch(e){alert(e.message)}};
-api("/api/settings").then(s=>{$("ci").value=s.chat_id||"";$("tk").placeholder=s.has_token?"(محفوظ)":""}).catch(()=>{});
+function links(){const k=encodeURIComponent(($("kw").value.split(/[\n,،]+/).map(s=>s.trim()).find(Boolean))||"مديونة");
+  const g=v=>{const[y,m,d]=v.split("-");return m+"/"+d+"/"+y},cd=$("fd").value&&$("td").value?"&tbs=cdr:1,cd_min:"+g($("fd").value)+",cd_max:"+g($("td").value):"";
+  const L=[["فيسبوك","https://www.facebook.com/search/posts?q="+k],["إنستغرام","https://www.instagram.com/explore/search/keyword/?q="+k],
+   ["يوتيوب","https://www.youtube.com/results?search_query="+k+"&sp=CAI%253D"],["Google أخبار","https://www.google.com/search?tbm=nws&q="+k+cd],
+   ["Google","https://www.google.com/search?q="+k+cd],["X","https://x.com/search?q="+k+"&f=live"],["تيك توك","https://www.tiktok.com/search?q="+k]];
+  $("open").replaceChildren(...L.map(([n,u])=>{const a=document.createElement("a");a.textContent=n;a.href=u;a.target="_blank";a.rel="noopener";a.className="btn";return a}))}
+["kw","fd","td"].forEach(i=>$(i).addEventListener("input",links));links();
+api("/api/settings").then(s=>{$("ci").value=s.chat_id||"";$("tk").placeholder=s.has_token?"(محفوظ)":"";$("yk").placeholder=s.has_youtube?"(محفوظ)":""}).catch(()=>{});
 </script></body></html>"""
 
 
@@ -416,10 +448,12 @@ class Handler(BaseHTTPRequestHandler):
                     s = load_settings()
                     if body.get("token"):
                         s["token"] = body["token"].strip()
+                    if body.get("youtube_key"):
+                        s["youtube_key"] = body["youtube_key"].strip()
                     s["chat_id"] = str(body.get("chat_id", "")).strip()
                     SETTINGS.write_text(json.dumps(s), encoding="utf-8")
                 s = load_settings()
-                return self.reply(200, {"chat_id": s.get("chat_id", ""), "has_token": bool(s.get("token"))})
+                return self.reply(200, {"chat_id": s.get("chat_id", ""), "has_token": bool(s.get("token")), "has_youtube": bool(s.get("youtube_key"))})
             if u.path == "/api/telegram" and method == "POST":
                 job = JOBS.get(body.get("id"))
                 if not job:
