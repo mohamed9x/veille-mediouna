@@ -2,71 +2,71 @@
  "since": "2026-12-24T12:05:07+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 110,
-   "raw": 97,
+   "jobs": 119,
+   "raw": 109,
    "kept": 0,
-   "errors": 15,
+   "errors": 18,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "outlets": {
-   "jobs": 130,
-   "raw": 2907,
+   "jobs": 140,
+   "raw": 3162,
    "kept": 0,
    "errors": 8,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "google_news": {
-   "jobs": 145,
-   "raw": 18,
+   "jobs": 156,
+   "raw": 19,
    "kept": 0,
    "errors": 14,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "bing_news": {
-   "jobs": 145,
-   "raw": 1359,
+   "jobs": 157,
+   "raw": 1478,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 95,
+   "jobs": 102,
    "raw": 100,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 30,
+   "jobs": 33,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 30,
+   "jobs": 33,
    "raw": 0,
    "kept": 0,
-   "errors": 30,
+   "errors": 33,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 25,
+   "jobs": 30,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 300,
-   "raw": 800,
+   "jobs": 324,
+   "raw": 864,
    "kept": 0,
-   "errors": 250,
+   "errors": 270,
    "last_error": "HTTPError: HTTP Error 401: Unauthorized"
   },
   "web t.me": {
-   "jobs": 25,
-   "raw": 40,
+   "jobs": 30,
+   "raw": 50,
    "kept": 0,
    "errors": 0,
    "last_error": ""
@@ -93,5 +93,5 @@
    "last_error": ""
   }
  },
- "updated": "2026-12-24T12:53:07+00:00"
+ "updated": "2026-12-24T12:57:07+00:00"
 }
