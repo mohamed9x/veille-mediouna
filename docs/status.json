@@ -2,52 +2,52 @@
  "since": "2026-12-24T04:38:28+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 92,
-   "raw": 137,
+   "jobs": 110,
+   "raw": 166,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "outlets": {
-   "jobs": 109,
-   "raw": 2754,
+   "jobs": 130,
+   "raw": 3315,
    "kept": 0,
    "errors": 1,
    "last_error": "ParseError: not well-formed (invalid token): line 1, column 41"
   },
   "google_news": {
-   "jobs": 122,
-   "raw": 39,
+   "jobs": 145,
+   "raw": 45,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "bing_news": {
-   "jobs": 122,
-   "raw": 1042,
+   "jobs": 145,
+   "raw": 1249,
    "kept": 0,
    "errors": 5,
    "last_error": "ParseError: not well-formed (invalid token): line 1, column 41"
   },
   "web bing": {
-   "jobs": 79,
-   "raw": 80,
+   "jobs": 95,
+   "raw": 100,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 26,
+   "jobs": 30,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 25,
+   "jobs": 30,
    "raw": 0,
    "kept": 0,
-   "errors": 25,
+   "errors": 30,
    "last_error": "HTTPError: HTTP Error 500: INKApi Error"
   },
   "web x.com": {
@@ -58,40 +58,40 @@
    "last_error": ""
   },
   "rss": {
-   "jobs": 252,
-   "raw": 672,
+   "jobs": 300,
+   "raw": 800,
    "kept": 0,
-   "errors": 210,
+   "errors": 250,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 20,
-   "raw": 0,
-   "kept": 0,
-   "errors": 0,
-   "last_error": ""
-  },
-  "web facebook.com": {
-   "jobs": 20,
-   "raw": 20,
-   "kept": 0,
-   "errors": 0,
-   "last_error": ""
-  },
-  "web instagram.com": {
-   "jobs": 20,
+   "jobs": 25,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
-  "web tiktok.com": {
-   "jobs": 20,
+  "web facebook.com": {
+   "jobs": 25,
+   "raw": 40,
+   "kept": 0,
+   "errors": 0,
+   "last_error": ""
+  },
+  "web instagram.com": {
+   "jobs": 25,
    "raw": 20,
+   "kept": 0,
+   "errors": 0,
+   "last_error": ""
+  },
+  "web tiktok.com": {
+   "jobs": 25,
+   "raw": 30,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   }
  },
- "updated": "2026-12-24T05:18:28+00:00"
+ "updated": "2026-12-24T05:26:28+00:00"
 }
