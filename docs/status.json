@@ -1,97 +1,97 @@
 {
- "since": "2026-12-24T12:05:07+00:00",
+ "since": "2026-12-24T19:03:54+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 119,
-   "raw": 109,
+   "jobs": 22,
+   "raw": 21,
    "kept": 0,
-   "errors": 18,
+   "errors": 1,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "outlets": {
-   "jobs": 140,
-   "raw": 3162,
+   "jobs": 26,
+   "raw": 550,
    "kept": 0,
-   "errors": 8,
-   "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "errors": 3,
+   "last_error": "ParseError: not well-formed (invalid token): line 1, column 41"
   },
   "google_news": {
-   "jobs": 156,
-   "raw": 19,
+   "jobs": 29,
+   "raw": 8,
    "kept": 0,
-   "errors": 14,
+   "errors": 2,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "bing_news": {
-   "jobs": 157,
-   "raw": 1478,
+   "jobs": 29,
+   "raw": 249,
    "kept": 0,
-   "errors": 0,
-   "last_error": ""
+   "errors": 1,
+   "last_error": "ParseError: not well-formed (invalid token): line 1, column 41"
   },
   "web bing": {
-   "jobs": 102,
-   "raw": 100,
+   "jobs": 19,
+   "raw": 30,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 33,
+   "jobs": 6,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 33,
+   "jobs": 6,
    "raw": 0,
    "kept": 0,
-   "errors": 33,
+   "errors": 6,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 30,
+   "jobs": 5,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 324,
-   "raw": 864,
+   "jobs": 60,
+   "raw": 160,
    "kept": 0,
-   "errors": 270,
-   "last_error": "HTTPError: HTTP Error 401: Unauthorized"
+   "errors": 50,
+   "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 30,
-   "raw": 50,
+   "jobs": 5,
+   "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web facebook.com": {
-   "jobs": 25,
-   "raw": 30,
+   "jobs": 5,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 25,
-   "raw": 30,
+   "jobs": 5,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web tiktok.com": {
-   "jobs": 25,
-   "raw": 10,
+   "jobs": 5,
+   "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   }
  },
- "updated": "2026-12-24T12:57:07+00:00"
+ "updated": "2026-12-24T19:11:54+00:00"
 }
