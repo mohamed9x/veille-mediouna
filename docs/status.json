@@ -2,66 +2,66 @@
  "since": "2026-12-25T11:42:31+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 75,
-   "raw": 71,
+   "jobs": 92,
+   "raw": 78,
    "kept": 0,
-   "errors": 0,
-   "last_error": ""
+   "errors": 1,
+   "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "outlets": {
-   "jobs": 88,
-   "raw": 2191,
+   "jobs": 109,
+   "raw": 2698,
    "kept": 0,
    "errors": 1,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "google_news": {
-   "jobs": 98,
-   "raw": 26,
+   "jobs": 122,
+   "raw": 33,
    "kept": 0,
-   "errors": 0,
-   "last_error": ""
+   "errors": 1,
+   "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "bing_news": {
-   "jobs": 99,
-   "raw": 868,
+   "jobs": 122,
+   "raw": 1062,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 64,
-   "raw": 60,
+   "jobs": 79,
+   "raw": 70,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 21,
+   "jobs": 26,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 21,
+   "jobs": 25,
    "raw": 0,
    "kept": 0,
-   "errors": 21,
+   "errors": 25,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 20,
-   "raw": 10,
+   "jobs": 25,
+   "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 204,
-   "raw": 544,
+   "jobs": 252,
+   "raw": 672,
    "kept": 0,
-   "errors": 170,
+   "errors": 210,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
@@ -72,26 +72,26 @@
    "last_error": ""
   },
   "web facebook.com": {
-   "jobs": 15,
+   "jobs": 20,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 15,
+   "jobs": 20,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web tiktok.com": {
-   "jobs": 15,
-   "raw": 0,
+   "jobs": 20,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   }
  },
- "updated": "2026-12-25T12:14:31+00:00"
+ "updated": "2026-12-25T12:22:31+00:00"
 }
