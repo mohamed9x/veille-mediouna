@@ -2,84 +2,84 @@
  "since": "2026-12-25T11:42:31+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 22,
-   "raw": 19,
+   "jobs": 40,
+   "raw": 37,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "outlets": {
-   "jobs": 26,
-   "raw": 662,
+   "jobs": 47,
+   "raw": 1172,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "google_news": {
-   "jobs": 29,
-   "raw": 9,
+   "jobs": 52,
+   "raw": 17,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "bing_news": {
-   "jobs": 29,
-   "raw": 253,
+   "jobs": 52,
+   "raw": 444,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 19,
-   "raw": 30,
+   "jobs": 34,
+   "raw": 50,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 6,
+   "jobs": 11,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 6,
+   "jobs": 11,
    "raw": 0,
    "kept": 0,
-   "errors": 6,
+   "errors": 11,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 60,
-   "raw": 160,
+   "jobs": 108,
+   "raw": 288,
    "kept": 0,
-   "errors": 50,
+   "errors": 90,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web facebook.com": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 0,
    "kept": 0,
    "errors": 0,
@@ -93,5 +93,5 @@
    "last_error": ""
   }
  },
- "updated": "2026-12-25T11:50:31+00:00"
+ "updated": "2026-12-25T11:58:31+00:00"
 }
