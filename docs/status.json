@@ -2,71 +2,71 @@
  "since": "2026-12-26T16:35:56+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 36,
+   "jobs": 53,
    "raw": 0,
    "kept": 0,
-   "errors": 36,
+   "errors": 53,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "outlets": {
-   "jobs": 42,
+   "jobs": 62,
    "raw": 0,
    "kept": 0,
-   "errors": 21,
+   "errors": 31,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "google_news": {
-   "jobs": 46,
+   "jobs": 69,
    "raw": 0,
    "kept": 0,
-   "errors": 46,
+   "errors": 69,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "bing_news": {
-   "jobs": 46,
-   "raw": 394,
+   "jobs": 70,
+   "raw": 625,
    "kept": 1,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 30,
+   "jobs": 45,
    "raw": 30,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 10,
+   "jobs": 15,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 10,
+   "jobs": 15,
    "raw": 0,
    "kept": 0,
-   "errors": 10,
+   "errors": 15,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 10,
+   "jobs": 15,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 96,
-   "raw": 160,
+   "jobs": 144,
+   "raw": 240,
    "kept": 0,
-   "errors": 88,
+   "errors": 132,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 10,
-   "raw": 10,
+   "jobs": 15,
+   "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
@@ -79,19 +79,19 @@
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 5,
-   "raw": 10,
+   "jobs": 10,
+   "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web tiktok.com": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   }
  },
- "updated": "2026-12-26T16:49:56+00:00"
+ "updated": "2026-12-26T16:57:56+00:00"
 }
