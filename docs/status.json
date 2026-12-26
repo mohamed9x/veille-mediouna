@@ -1,97 +1,97 @@
 {
- "since": "2026-12-25T23:07:30+00:00",
+ "since": "2026-12-26T03:14:01+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 119,
-   "raw": 112,
+   "jobs": 22,
+   "raw": 20,
    "kept": 0,
-   "errors": 1,
+   "errors": 2,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "outlets": {
-   "jobs": 140,
-   "raw": 3450,
+   "jobs": 26,
+   "raw": 550,
    "kept": 0,
-   "errors": 1,
+   "errors": 2,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "google_news": {
-   "jobs": 156,
-   "raw": 39,
+   "jobs": 29,
+   "raw": 8,
    "kept": 0,
    "errors": 2,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "bing_news": {
-   "jobs": 157,
-   "raw": 1457,
+   "jobs": 29,
+   "raw": 266,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 102,
-   "raw": 150,
+   "jobs": 19,
+   "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 33,
+   "jobs": 6,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 33,
+   "jobs": 6,
    "raw": 0,
    "kept": 0,
-   "errors": 33,
+   "errors": 6,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 30,
-   "raw": 30,
+   "jobs": 5,
+   "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 324,
-   "raw": 864,
+   "jobs": 60,
+   "raw": 160,
    "kept": 0,
-   "errors": 270,
+   "errors": 50,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 30,
+   "jobs": 5,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web facebook.com": {
-   "jobs": 25,
-   "raw": 30,
+   "jobs": 5,
+   "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 25,
-   "raw": 60,
+   "jobs": 5,
+   "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web tiktok.com": {
-   "jobs": 25,
+   "jobs": 5,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   }
  },
- "updated": "2026-12-25T23:59:30+00:00"
+ "updated": "2026-12-26T03:22:01+00:00"
 }
