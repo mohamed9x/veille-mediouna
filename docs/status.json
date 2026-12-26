@@ -2,78 +2,78 @@
  "since": "2026-12-26T16:35:56+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 18,
+   "jobs": 36,
    "raw": 0,
    "kept": 0,
-   "errors": 18,
+   "errors": 36,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "outlets": {
-   "jobs": 21,
+   "jobs": 42,
    "raw": 0,
    "kept": 0,
-   "errors": 10,
-   "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "errors": 21,
+   "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "google_news": {
-   "jobs": 23,
+   "jobs": 46,
    "raw": 0,
    "kept": 0,
-   "errors": 23,
+   "errors": 46,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "bing_news": {
-   "jobs": 23,
-   "raw": 194,
+   "jobs": 46,
+   "raw": 394,
    "kept": 1,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 15,
-   "raw": 20,
+   "jobs": 30,
+   "raw": 30,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 0,
    "kept": 0,
-   "errors": 5,
+   "errors": 10,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 48,
-   "raw": 80,
+   "jobs": 96,
+   "raw": 160,
    "kept": 0,
-   "errors": 44,
+   "errors": 88,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 5,
-   "raw": 0,
+   "jobs": 10,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web facebook.com": {
-   "jobs": 5,
-   "raw": 0,
+   "jobs": 10,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
@@ -84,7 +84,14 @@
    "kept": 0,
    "errors": 0,
    "last_error": ""
+  },
+  "web tiktok.com": {
+   "jobs": 5,
+   "raw": 0,
+   "kept": 0,
+   "errors": 0,
+   "last_error": ""
   }
  },
- "updated": "2026-12-26T16:41:56+00:00"
+ "updated": "2026-12-26T16:49:56+00:00"
 }
