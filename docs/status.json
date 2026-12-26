@@ -2,52 +2,52 @@
  "since": "2026-12-26T16:35:56+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 70,
+   "jobs": 88,
    "raw": 0,
    "kept": 0,
-   "errors": 70,
+   "errors": 88,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "outlets": {
-   "jobs": 83,
+   "jobs": 104,
    "raw": 0,
    "kept": 0,
-   "errors": 41,
+   "errors": 52,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "google_news": {
-   "jobs": 93,
+   "jobs": 116,
    "raw": 0,
    "kept": 0,
-   "errors": 93,
+   "errors": 116,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "bing_news": {
-   "jobs": 93,
-   "raw": 825,
+   "jobs": 116,
+   "raw": 1027,
    "kept": 1,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 60,
-   "raw": 30,
+   "jobs": 76,
+   "raw": 40,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 20,
+   "jobs": 24,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 19,
+   "jobs": 24,
    "raw": 0,
    "kept": 0,
-   "errors": 19,
+   "errors": 24,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
@@ -58,40 +58,40 @@
    "last_error": ""
   },
   "rss": {
-   "jobs": 192,
-   "raw": 320,
+   "jobs": 240,
+   "raw": 400,
    "kept": 0,
-   "errors": 176,
+   "errors": 220,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 15,
+   "jobs": 20,
    "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web facebook.com": {
-   "jobs": 15,
+   "jobs": 20,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 15,
-   "raw": 20,
+   "jobs": 20,
+   "raw": 40,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web tiktok.com": {
-   "jobs": 15,
+   "jobs": 20,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   }
  },
- "updated": "2026-12-26T17:05:56+00:00"
+ "updated": "2026-12-26T17:13:56+00:00"
 }
