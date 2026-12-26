@@ -2,84 +2,84 @@
  "since": "2026-12-26T16:35:56+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 88,
+   "jobs": 106,
    "raw": 0,
    "kept": 0,
-   "errors": 88,
+   "errors": 106,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "outlets": {
-   "jobs": 104,
+   "jobs": 125,
    "raw": 0,
    "kept": 0,
-   "errors": 52,
+   "errors": 62,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "google_news": {
-   "jobs": 116,
+   "jobs": 139,
    "raw": 0,
    "kept": 0,
-   "errors": 116,
+   "errors": 139,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "bing_news": {
-   "jobs": 116,
-   "raw": 1027,
+   "jobs": 139,
+   "raw": 1219,
    "kept": 1,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 76,
-   "raw": 40,
+   "jobs": 91,
+   "raw": 60,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 24,
+   "jobs": 29,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 24,
+   "jobs": 29,
    "raw": 0,
    "kept": 0,
-   "errors": 24,
+   "errors": 29,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 20,
-   "raw": 10,
+   "jobs": 25,
+   "raw": 30,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 240,
-   "raw": 400,
+   "jobs": 288,
+   "raw": 480,
    "kept": 0,
-   "errors": 220,
+   "errors": 264,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 20,
+   "jobs": 25,
    "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web facebook.com": {
-   "jobs": 20,
+   "jobs": 25,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 20,
+   "jobs": 25,
    "raw": 40,
    "kept": 0,
    "errors": 0,
@@ -93,5 +93,5 @@
    "last_error": ""
   }
  },
- "updated": "2026-12-26T17:13:56+00:00"
+ "updated": "2026-12-26T17:21:56+00:00"
 }
