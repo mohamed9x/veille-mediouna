@@ -2,66 +2,66 @@
  "since": "2026-12-26T16:35:56+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 53,
+   "jobs": 70,
    "raw": 0,
    "kept": 0,
-   "errors": 53,
+   "errors": 70,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "outlets": {
-   "jobs": 62,
+   "jobs": 83,
    "raw": 0,
    "kept": 0,
-   "errors": 31,
+   "errors": 41,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "google_news": {
-   "jobs": 69,
+   "jobs": 93,
    "raw": 0,
    "kept": 0,
-   "errors": 69,
+   "errors": 93,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "bing_news": {
-   "jobs": 70,
-   "raw": 625,
+   "jobs": 93,
+   "raw": 825,
    "kept": 1,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 45,
+   "jobs": 60,
    "raw": 30,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 15,
+   "jobs": 20,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 15,
+   "jobs": 19,
    "raw": 0,
    "kept": 0,
-   "errors": 15,
+   "errors": 19,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 15,
+   "jobs": 20,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 144,
-   "raw": 240,
+   "jobs": 192,
+   "raw": 320,
    "kept": 0,
-   "errors": 132,
+   "errors": 176,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
@@ -72,26 +72,26 @@
    "last_error": ""
   },
   "web facebook.com": {
-   "jobs": 10,
+   "jobs": 15,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 10,
+   "jobs": 15,
    "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web tiktok.com": {
-   "jobs": 10,
-   "raw": 0,
+   "jobs": 15,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   }
  },
- "updated": "2026-12-26T16:57:56+00:00"
+ "updated": "2026-12-26T17:05:56+00:00"
 }
