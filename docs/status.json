@@ -2,66 +2,66 @@
  "since": "2026-12-26T16:35:56+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 106,
+   "jobs": 114,
    "raw": 0,
    "kept": 0,
-   "errors": 106,
+   "errors": 114,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "outlets": {
-   "jobs": 125,
+   "jobs": 135,
    "raw": 0,
    "kept": 0,
-   "errors": 62,
+   "errors": 67,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "google_news": {
-   "jobs": 139,
+   "jobs": 151,
    "raw": 0,
    "kept": 0,
-   "errors": 139,
+   "errors": 151,
    "last_error": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   "bing_news": {
-   "jobs": 139,
-   "raw": 1219,
+   "jobs": 151,
+   "raw": 1335,
    "kept": 1,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 91,
-   "raw": 60,
+   "jobs": 98,
+   "raw": 70,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 29,
+   "jobs": 32,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 29,
+   "jobs": 31,
    "raw": 0,
    "kept": 0,
-   "errors": 29,
+   "errors": 31,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 25,
-   "raw": 30,
+   "jobs": 30,
+   "raw": 40,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 288,
-   "raw": 480,
+   "jobs": 312,
+   "raw": 520,
    "kept": 0,
-   "errors": 264,
+   "errors": 286,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
@@ -86,12 +86,12 @@
    "last_error": ""
   },
   "web tiktok.com": {
-   "jobs": 20,
+   "jobs": 25,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   }
  },
- "updated": "2026-12-26T17:21:56+00:00"
+ "updated": "2026-12-26T17:25:56+00:00"
 }
