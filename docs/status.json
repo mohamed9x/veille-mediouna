@@ -2,66 +2,66 @@
  "since": "2026-12-27T22:45:16+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 110,
-   "raw": 125,
+   "jobs": 114,
+   "raw": 127,
    "kept": 0,
    "errors": 4,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "outlets": {
-   "jobs": 130,
-   "raw": 3163,
+   "jobs": 135,
+   "raw": 3263,
    "kept": 0,
    "errors": 2,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "google_news": {
-   "jobs": 145,
-   "raw": 50,
+   "jobs": 151,
+   "raw": 53,
    "kept": 0,
    "errors": 2,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "bing_news": {
-   "jobs": 145,
-   "raw": 1381,
+   "jobs": 151,
+   "raw": 1438,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 95,
+   "jobs": 98,
    "raw": 100,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 30,
+   "jobs": 32,
    "raw": 0,
    "kept": 0,
-   "errors": 30,
+   "errors": 32,
    "last_error": "URLError: <urlopen error timed out>"
   },
   "web yahoo": {
-   "jobs": 30,
+   "jobs": 31,
    "raw": 0,
    "kept": 0,
-   "errors": 30,
+   "errors": 31,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 25,
-   "raw": 30,
+   "jobs": 30,
+   "raw": 40,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 300,
-   "raw": 800,
+   "jobs": 312,
+   "raw": 832,
    "kept": 0,
-   "errors": 250,
+   "errors": 260,
    "last_error": "HTTPError: HTTP Error 401: Unauthorized"
   },
   "web t.me": {
@@ -93,5 +93,5 @@
    "last_error": ""
   }
  },
- "updated": "2026-12-27T23:33:16+00:00"
+ "updated": "2026-12-27T23:35:16+00:00"
 }
