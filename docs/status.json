@@ -2,77 +2,77 @@
  "since": "2026-12-27T00:19:02+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 40,
-   "raw": 43,
+   "jobs": 58,
+   "raw": 71,
    "kept": 0,
-   "errors": 4,
+   "errors": 5,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "outlets": {
-   "jobs": 47,
-   "raw": 969,
+   "jobs": 68,
+   "raw": 1530,
    "kept": 0,
    "errors": 4,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "google_news": {
-   "jobs": 52,
-   "raw": 22,
+   "jobs": 75,
+   "raw": 30,
    "kept": 0,
    "errors": 2,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "bing_news": {
-   "jobs": 52,
-   "raw": 479,
+   "jobs": 75,
+   "raw": 693,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 34,
-   "raw": 50,
+   "jobs": 49,
+   "raw": 60,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 11,
+   "jobs": 16,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 11,
+   "jobs": 16,
    "raw": 0,
    "kept": 0,
-   "errors": 11,
+   "errors": 16,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 10,
+   "jobs": 15,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 108,
-   "raw": 288,
+   "jobs": 156,
+   "raw": 416,
    "kept": 0,
-   "errors": 90,
+   "errors": 130,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 10,
+   "jobs": 15,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web facebook.com": {
-   "jobs": 10,
+   "jobs": 15,
    "raw": 0,
    "kept": 0,
    "errors": 0,
@@ -86,12 +86,12 @@
    "last_error": ""
   },
   "web tiktok.com": {
-   "jobs": 5,
-   "raw": 0,
+   "jobs": 10,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   }
  },
- "updated": "2026-12-27T00:35:02+00:00"
+ "updated": "2026-12-27T00:43:02+00:00"
 }
