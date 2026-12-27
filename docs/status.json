@@ -2,71 +2,71 @@
  "since": "2026-12-27T22:45:16+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 58,
-   "raw": 66,
+   "jobs": 75,
+   "raw": 89,
    "kept": 0,
    "errors": 4,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "outlets": {
-   "jobs": 68,
-   "raw": 1613,
+   "jobs": 88,
+   "raw": 2113,
    "kept": 0,
    "errors": 2,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "google_news": {
-   "jobs": 75,
-   "raw": 23,
+   "jobs": 98,
+   "raw": 33,
    "kept": 0,
    "errors": 1,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "bing_news": {
-   "jobs": 75,
-   "raw": 705,
+   "jobs": 99,
+   "raw": 948,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 49,
-   "raw": 50,
+   "jobs": 64,
+   "raw": 60,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 16,
+   "jobs": 21,
    "raw": 0,
    "kept": 0,
-   "errors": 16,
+   "errors": 21,
    "last_error": "URLError: <urlopen error timed out>"
   },
   "web yahoo": {
-   "jobs": 16,
+   "jobs": 21,
    "raw": 0,
    "kept": 0,
-   "errors": 16,
+   "errors": 21,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 15,
-   "raw": 10,
+   "jobs": 20,
+   "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 156,
-   "raw": 416,
+   "jobs": 204,
+   "raw": 544,
    "kept": 0,
-   "errors": 130,
+   "errors": 170,
    "last_error": "HTTPError: HTTP Error 401: Unauthorized"
   },
   "web t.me": {
-   "jobs": 15,
-   "raw": 20,
+   "jobs": 20,
+   "raw": 30,
    "kept": 0,
    "errors": 0,
    "last_error": ""
@@ -79,19 +79,19 @@
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 10,
-   "raw": 0,
+   "jobs": 15,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web tiktok.com": {
-   "jobs": 10,
+   "jobs": 15,
    "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   }
  },
- "updated": "2026-12-27T23:09:16+00:00"
+ "updated": "2026-12-27T23:17:16+00:00"
 }
