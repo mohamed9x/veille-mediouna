@@ -2,85 +2,85 @@
  "since": "2026-12-27T13:47:34+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 22,
-   "raw": 31,
+   "jobs": 40,
+   "raw": 59,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "outlets": {
-   "jobs": 26,
-   "raw": 650,
+   "jobs": 47,
+   "raw": 1050,
    "kept": 0,
-   "errors": 0,
-   "last_error": ""
+   "errors": 3,
+   "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "google_news": {
-   "jobs": 29,
-   "raw": 9,
+   "jobs": 52,
+   "raw": 18,
    "kept": 0,
-   "errors": 0,
-   "last_error": ""
+   "errors": 2,
+   "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "bing_news": {
-   "jobs": 29,
-   "raw": 227,
+   "jobs": 52,
+   "raw": 432,
    "kept": 0,
    "errors": 5,
    "last_error": "ParseError: not well-formed (invalid token): line 1, column 41"
   },
   "web bing": {
-   "jobs": 19,
-   "raw": 40,
+   "jobs": 34,
+   "raw": 90,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 6,
+   "jobs": 11,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 6,
+   "jobs": 11,
    "raw": 0,
    "kept": 0,
-   "errors": 6,
+   "errors": 11,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 5,
-   "raw": 0,
+   "jobs": 10,
+   "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 60,
-   "raw": 160,
+   "jobs": 108,
+   "raw": 288,
    "kept": 0,
-   "errors": 50,
+   "errors": 90,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web facebook.com": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 5,
-   "raw": 0,
+   "jobs": 10,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
@@ -93,5 +93,5 @@
    "last_error": ""
   }
  },
- "updated": "2026-12-27T13:55:34+00:00"
+ "updated": "2026-12-27T14:03:34+00:00"
 }
