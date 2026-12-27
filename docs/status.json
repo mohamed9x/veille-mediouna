@@ -2,66 +2,66 @@
  "since": "2026-12-27T00:19:02+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 75,
-   "raw": 100,
+   "jobs": 92,
+   "raw": 113,
    "kept": 0,
    "errors": 6,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "outlets": {
-   "jobs": 88,
-   "raw": 2040,
+   "jobs": 109,
+   "raw": 2550,
    "kept": 0,
    "errors": 4,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "google_news": {
-   "jobs": 98,
-   "raw": 40,
+   "jobs": 122,
+   "raw": 50,
    "kept": 0,
    "errors": 4,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "bing_news": {
-   "jobs": 99,
-   "raw": 936,
+   "jobs": 122,
+   "raw": 1146,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 64,
-   "raw": 80,
+   "jobs": 79,
+   "raw": 90,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 21,
+   "jobs": 26,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 21,
+   "jobs": 25,
    "raw": 0,
    "kept": 0,
-   "errors": 21,
+   "errors": 25,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 20,
+   "jobs": 25,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 204,
-   "raw": 544,
+   "jobs": 252,
+   "raw": 672,
    "kept": 0,
-   "errors": 170,
+   "errors": 210,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
@@ -72,26 +72,26 @@
    "last_error": ""
   },
   "web facebook.com": {
-   "jobs": 15,
+   "jobs": 20,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 15,
-   "raw": 10,
+   "jobs": 20,
+   "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web tiktok.com": {
-   "jobs": 15,
+   "jobs": 20,
    "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   }
  },
- "updated": "2026-12-27T00:51:02+00:00"
+ "updated": "2026-12-27T00:59:02+00:00"
 }
