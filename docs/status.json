@@ -1,97 +1,97 @@
 {
- "since": "2026-12-27T22:45:16+00:00",
+ "since": "2026-12-28T02:37:36+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 114,
-   "raw": 127,
+   "jobs": 22,
+   "raw": 26,
    "kept": 0,
-   "errors": 4,
-   "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "errors": 0,
+   "last_error": ""
   },
   "outlets": {
-   "jobs": 135,
-   "raw": 3263,
+   "jobs": 26,
+   "raw": 651,
    "kept": 0,
-   "errors": 2,
-   "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "errors": 0,
+   "last_error": ""
   },
   "google_news": {
-   "jobs": 151,
-   "raw": 53,
+   "jobs": 29,
+   "raw": 10,
    "kept": 0,
-   "errors": 2,
-   "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
+   "errors": 0,
+   "last_error": ""
   },
   "bing_news": {
-   "jobs": 151,
-   "raw": 1438,
+   "jobs": 29,
+   "raw": 276,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 98,
-   "raw": 100,
+   "jobs": 19,
+   "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 32,
+   "jobs": 6,
    "raw": 0,
    "kept": 0,
-   "errors": 32,
-   "last_error": "URLError: <urlopen error timed out>"
+   "errors": 0,
+   "last_error": ""
   },
   "web yahoo": {
-   "jobs": 31,
+   "jobs": 6,
    "raw": 0,
    "kept": 0,
-   "errors": 31,
+   "errors": 6,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 30,
-   "raw": 40,
+   "jobs": 5,
+   "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 312,
-   "raw": 832,
+   "jobs": 60,
+   "raw": 160,
    "kept": 0,
-   "errors": 260,
-   "last_error": "HTTPError: HTTP Error 401: Unauthorized"
+   "errors": 50,
+   "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 25,
-   "raw": 30,
+   "jobs": 5,
+   "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web facebook.com": {
-   "jobs": 25,
-   "raw": 50,
+   "jobs": 5,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 25,
-   "raw": 20,
+   "jobs": 5,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web tiktok.com": {
-   "jobs": 25,
-   "raw": 30,
+   "jobs": 5,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   }
  },
- "updated": "2026-12-27T23:35:16+00:00"
+ "updated": "2026-12-28T02:45:36+00:00"
 }
