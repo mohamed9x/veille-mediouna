@@ -2,84 +2,84 @@
  "since": "2026-12-30T17:41:28+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 22,
-   "raw": 29,
+   "jobs": 40,
+   "raw": 51,
    "kept": 1,
    "errors": 0,
    "last_error": ""
   },
   "outlets": {
-   "jobs": 26,
-   "raw": 637,
+   "jobs": 47,
+   "raw": 1078,
    "kept": 0,
-   "errors": 0,
-   "last_error": ""
+   "errors": 1,
+   "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "google_news": {
-   "jobs": 29,
-   "raw": 11,
+   "jobs": 52,
+   "raw": 21,
    "kept": 0,
-   "errors": 0,
-   "last_error": ""
+   "errors": 1,
+   "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "bing_news": {
-   "jobs": 29,
-   "raw": 267,
+   "jobs": 52,
+   "raw": 473,
    "kept": 2,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 19,
-   "raw": 40,
+   "jobs": 34,
+   "raw": 50,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 6,
+   "jobs": 11,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 6,
+   "jobs": 11,
    "raw": 0,
    "kept": 0,
-   "errors": 6,
+   "errors": 11,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 60,
-   "raw": 160,
+   "jobs": 108,
+   "raw": 288,
    "kept": 0,
-   "errors": 50,
+   "errors": 90,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web facebook.com": {
-   "jobs": 5,
-   "raw": 10,
+   "jobs": 10,
+   "raw": 30,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 0,
    "kept": 0,
    "errors": 0,
@@ -93,5 +93,5 @@
    "last_error": ""
   }
  },
- "updated": "2026-12-30T17:49:28+00:00"
+ "updated": "2026-12-30T17:57:28+00:00"
 }
