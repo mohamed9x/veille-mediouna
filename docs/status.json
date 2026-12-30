@@ -2,70 +2,70 @@
  "since": "2026-12-30T22:17:11+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 110,
-   "raw": 134,
+   "jobs": 119,
+   "raw": 150,
    "kept": 1,
    "errors": 2,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "outlets": {
-   "jobs": 130,
-   "raw": 2800,
+   "jobs": 140,
+   "raw": 3050,
    "kept": 0,
    "errors": 14,
    "last_error": "ParseError: not well-formed (invalid token): line 1, column 41"
   },
   "google_news": {
-   "jobs": 145,
-   "raw": 69,
+   "jobs": 156,
+   "raw": 79,
    "kept": 0,
    "errors": 11,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "bing_news": {
-   "jobs": 145,
-   "raw": 1184,
+   "jobs": 157,
+   "raw": 1306,
    "kept": 0,
    "errors": 16,
    "last_error": "ParseError: not well-formed (invalid token): line 1, column 41"
   },
   "web bing": {
-   "jobs": 95,
-   "raw": 240,
+   "jobs": 102,
+   "raw": 250,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 30,
+   "jobs": 33,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 30,
+   "jobs": 33,
    "raw": 0,
    "kept": 0,
-   "errors": 30,
+   "errors": 33,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 25,
-   "raw": 20,
+   "jobs": 30,
+   "raw": 40,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 300,
-   "raw": 800,
+   "jobs": 324,
+   "raw": 864,
    "kept": 0,
-   "errors": 250,
+   "errors": 270,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 25,
+   "jobs": 30,
    "raw": 40,
    "kept": 0,
    "errors": 0,
@@ -93,5 +93,5 @@
    "last_error": ""
   }
  },
- "updated": "2026-12-30T23:05:11+00:00"
+ "updated": "2026-12-30T23:09:11+00:00"
 }
