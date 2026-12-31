@@ -2,66 +2,66 @@
  "since": "2026-12-31T17:59:39+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 75,
-   "raw": 91,
+   "jobs": 92,
+   "raw": 101,
    "kept": 0,
    "errors": 3,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "outlets": {
-   "jobs": 88,
-   "raw": 2100,
+   "jobs": 109,
+   "raw": 2600,
    "kept": 1,
-   "errors": 6,
+   "errors": 7,
    "last_error": "ParseError: not well-formed (invalid token): line 1, column 41"
   },
   "google_news": {
-   "jobs": 98,
-   "raw": 30,
+   "jobs": 122,
+   "raw": 40,
    "kept": 2,
    "errors": 4,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "bing_news": {
-   "jobs": 99,
-   "raw": 918,
+   "jobs": 122,
+   "raw": 1119,
    "kept": 0,
-   "errors": 3,
+   "errors": 4,
    "last_error": "ParseError: not well-formed (invalid token): line 1, column 41"
   },
   "web bing": {
-   "jobs": 64,
-   "raw": 80,
+   "jobs": 79,
+   "raw": 90,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 21,
+   "jobs": 26,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 21,
+   "jobs": 25,
    "raw": 0,
    "kept": 0,
-   "errors": 21,
+   "errors": 25,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 20,
-   "raw": 10,
+   "jobs": 25,
+   "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 204,
-   "raw": 544,
+   "jobs": 252,
+   "raw": 672,
    "kept": 0,
-   "errors": 170,
+   "errors": 210,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
@@ -72,26 +72,26 @@
    "last_error": ""
   },
   "web facebook.com": {
-   "jobs": 15,
+   "jobs": 20,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 15,
-   "raw": 0,
+   "jobs": 20,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web tiktok.com": {
-   "jobs": 15,
-   "raw": 0,
+   "jobs": 20,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   }
  },
- "updated": "2026-12-31T18:31:39+00:00"
+ "updated": "2026-12-31T18:39:39+00:00"
 }
