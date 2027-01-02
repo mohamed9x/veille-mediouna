@@ -2,85 +2,85 @@
  "since": "2027-01-02T01:25:19+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 22,
-   "raw": 29,
+   "jobs": 40,
+   "raw": 58,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "outlets": {
-   "jobs": 26,
-   "raw": 650,
+   "jobs": 47,
+   "raw": 1150,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "google_news": {
-   "jobs": 29,
-   "raw": 7,
+   "jobs": 52,
+   "raw": 14,
    "kept": 0,
    "errors": 1,
    "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "bing_news": {
-   "jobs": 29,
-   "raw": 288,
+   "jobs": 52,
+   "raw": 510,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web bing": {
-   "jobs": 19,
-   "raw": 50,
+   "jobs": 34,
+   "raw": 80,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 6,
+   "jobs": 11,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 6,
+   "jobs": 11,
    "raw": 0,
    "kept": 0,
-   "errors": 6,
+   "errors": 11,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 60,
-   "raw": 160,
+   "jobs": 108,
+   "raw": 288,
    "kept": 0,
-   "errors": 50,
+   "errors": 90,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 5,
-   "raw": 0,
-   "kept": 0,
-   "errors": 0,
-   "last_error": ""
-  },
-  "web facebook.com": {
-   "jobs": 5,
+   "jobs": 10,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
+  "web facebook.com": {
+   "jobs": 10,
+   "raw": 20,
+   "kept": 0,
+   "errors": 0,
+   "last_error": ""
+  },
   "web instagram.com": {
-   "jobs": 5,
-   "raw": 0,
+   "jobs": 10,
+   "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
@@ -93,5 +93,5 @@
    "last_error": ""
   }
  },
- "updated": "2027-01-02T01:33:19+00:00"
+ "updated": "2027-01-02T01:41:19+00:00"
 }
