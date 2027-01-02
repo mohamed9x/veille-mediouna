@@ -2,71 +2,71 @@
  "since": "2027-01-02T08:03:26+00:00",
  "groups": {
   "google_fr": {
-   "jobs": 58,
-   "raw": 65,
+   "jobs": 75,
+   "raw": 87,
    "kept": 0,
-   "errors": 0,
-   "last_error": ""
+   "errors": 1,
+   "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "outlets": {
-   "jobs": 68,
-   "raw": 1700,
+   "jobs": 88,
+   "raw": 2200,
    "kept": 0,
    "errors": 3,
    "last_error": "ParseError: not well-formed (invalid token): line 1, column 41"
   },
   "google_news": {
-   "jobs": 75,
+   "jobs": 98,
    "raw": 15,
    "kept": 0,
-   "errors": 0,
-   "last_error": ""
+   "errors": 2,
+   "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   "bing_news": {
-   "jobs": 75,
-   "raw": 652,
+   "jobs": 99,
+   "raw": 883,
    "kept": 0,
-   "errors": 6,
+   "errors": 8,
    "last_error": "ParseError: not well-formed (invalid token): line 1, column 41"
   },
   "web bing": {
-   "jobs": 49,
-   "raw": 20,
+   "jobs": 64,
+   "raw": 30,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web ddg": {
-   "jobs": 16,
+   "jobs": 21,
    "raw": 0,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web yahoo": {
-   "jobs": 16,
+   "jobs": 21,
    "raw": 0,
    "kept": 0,
-   "errors": 16,
+   "errors": 21,
    "last_error": "HTTPError: HTTP Error 500: Service not available"
   },
   "web x.com": {
-   "jobs": 15,
+   "jobs": 20,
    "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "rss": {
-   "jobs": 156,
-   "raw": 416,
+   "jobs": 204,
+   "raw": 544,
    "kept": 0,
-   "errors": 130,
+   "errors": 170,
    "last_error": "HTTPError: HTTP Error 403: Forbidden"
   },
   "web t.me": {
-   "jobs": 15,
-   "raw": 20,
+   "jobs": 20,
+   "raw": 40,
    "kept": 0,
    "errors": 0,
    "last_error": ""
@@ -79,19 +79,19 @@
    "last_error": ""
   },
   "web instagram.com": {
-   "jobs": 10,
+   "jobs": 15,
    "raw": 10,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   },
   "web tiktok.com": {
-   "jobs": 10,
+   "jobs": 15,
    "raw": 20,
    "kept": 0,
    "errors": 0,
    "last_error": ""
   }
  },
- "updated": "2027-01-02T08:27:26+00:00"
+ "updated": "2027-01-02T08:35:26+00:00"
 }
